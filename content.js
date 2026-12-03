@@ -95,8 +95,9 @@ window.CONTENT = {
     greeting: "Dear {name},",
     paragraphs: [
       "Looks like you said yes to me :). I think I'll be smiling at that for a while.",
-      "I made this little world you can come back to anytime to remember today and look back on our journey. ",
-      "Thank you for being you. 你对我来说很重要. 和你在一起我觉得很放松, 也很开心. 希望以后我们还能一起创造很多值得记住的日子.",
+      "You don't always say how much you care, but I notice. It's in all the little things you do. You look after everyone else first, so from now on, let me look after you too.",
+      "You never have to ask to be special to me. You already are. And on the days you go quiet, I'll come find you first.",
+      "你对我来说很重要. 和你在一起我觉得很放松, 也很开心. 希望以后我们还能一起创造很多值得记住的日子.",
     ],
     signoff: "Yours,",
     // Die-cut stickers stuck on the letter (character keys, up to 3)
