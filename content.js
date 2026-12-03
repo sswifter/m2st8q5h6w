@@ -96,6 +96,7 @@ window.CONTENT = {
     paragraphs: [
       "Looks like you said yes to me :). I think I'll be smiling at that for a while.",
       "You don't always say how much you care, but I notice. It's in all the little things you do. You look after everyone else first, so from now on, let me look after you too.",
+      "I want to remember all of it. What makes you laugh, what's on your mind, the small things you only mention once and think I forgot. They matter to me because they're part of you.",
       "You never have to ask to be special to me. You already are. And on the days you go quiet, I'll come find you first.",
       "你对我来说很重要. 和你在一起我觉得很放松, 也很开心. 希望以后我们还能一起创造很多值得记住的日子.",
     ],
