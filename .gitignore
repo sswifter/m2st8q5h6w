@@ -1,0 +1,7 @@
+# only the website itself goes online
+README.md
+serve.py
+fonts.html
+qr/
+*.txt
+__pycache__/
