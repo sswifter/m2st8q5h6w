@@ -609,27 +609,63 @@ h2 { font-size: 24px; }
   background: repeating-linear-gradient(45deg, rgba(142, 202, 245, 0.55) 0 6px, rgba(255, 255, 255, 0.55) 6px 12px);
   opacity: 0.9;
 }
-.letter-next { flex: none; margin-top: 16px; animation: letterIn 0.55s cubic-bezier(.2,1.2,.4,1); }
+/* blue button in the middle, mute note to its right */
+.letter-foot {
+  flex: none;
+  width: min(520px, 100%);
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(44px, 1fr);
+  align-items: center;
+  animation: letterIn 0.55s cubic-bezier(.2,1.2,.4,1);
+}
+.letter-next { grid-column: 2; }
+@media (max-width: 345px) { .letter-next { padding-inline: 14px; font-size: 17px; } }
+.letter-foot .music-btn { grid-column: 3; justify-self: center; }
 @keyframes letterIn {
   from { transform: translateY(40px) scale(0.85); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
 
 /* ========== Music mute button ========== */
-.music-btn {
-  position: fixed;
-  top: calc(12px + env(safe-area-inset-top));
-  right: 12px;
-  z-index: 90;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid var(--blue-soft);
-  box-shadow: var(--shadow);
-  font-size: 18px;
-  animation: pop 0.3s ease;
+/* A little glowing note: sways while the song plays, dim and crossed out when muted.
+   It lives between the tabs, and beside the blue button while the letter is open. */
+.letter-foot .music-btn, .tabbar .music-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
 }
+.letter-foot .music-btn[hidden], .tabbar .music-btn[hidden] { display: none; }
+.tabbar .music-btn {
+  position: absolute;
+  left: 50%;
+  top: calc((var(--tabbar-h) - 44px) / 2);
+  margin-left: -22px;
+}
+.music-btn svg {
+  color: #ffe9a8;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(255, 225, 140, 0.6));
+  transition: opacity 0.25s, filter 0.25s;
+}
+.music-btn .note { transform-origin: 12px 20px; animation: noteSway 2.4s ease-in-out infinite; }
+.music-btn .slash { opacity: 0; transition: opacity 0.25s; }
+.music-btn.muted svg { opacity: 0.5; filter: none; }
+.music-btn.muted .note { animation: none; }
+.music-btn.muted .slash { opacity: 1; }
+@keyframes noteSway {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg) translateY(-1.5px); }
+}
+@media (prefers-reduced-motion: reduce) { .music-btn .note { animation: none; } }
 
 /* ========== Modal ========== */
 .modal {
@@ -1220,6 +1256,6 @@ html.night .tabbar button.active { background: rgba(255, 255, 255, 0.16); }
 /* "display" font: titles, buttons, the name on the envelope, speech bubbles, tabs */
 h1, h2, h3, .btn, .intro .question, .env-to, .courier-say, .boba-say,
 .tabbar button, .tl-event .title, .chip, .counter-nums b, .counter-label,
-.music-btn, .pol-nav span {
+.pol-nav span {
   font-family: var(--font-display, "Fredoka", system-ui, sans-serif);
 }

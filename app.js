@@ -117,7 +117,7 @@
 
     btn.addEventListener("click", () => {
       audio.muted = !audio.muted;
-      btn.textContent = audio.muted ? "🔇" : "🔈";
+      btn.classList.toggle("muted", audio.muted);
       btn.setAttribute("aria-label", audio.muted ? "Unmute music" : "Mute music");
     });
     // pause while the phone is locked or she switches apps
@@ -530,8 +530,15 @@
     const btn = document.createElement("button");
     btn.className = "btn letter-next";
     btn.textContent = "Click for more surprises ->";
-    btn.addEventListener("click", () => { sheet.remove(); enterWorld(); });
-    sheet.append(letter, btn);
+    btn.addEventListener("click", () => {
+      $("#tabbar").appendChild($("#musicBtn"));   // the mute note moves to its spot between the tabs
+      sheet.remove();
+      enterWorld();
+    });
+    const foot = document.createElement("div");
+    foot.className = "letter-foot";
+    foot.append(btn, $("#musicBtn"));
+    sheet.append(letter, foot);
     document.body.appendChild(sheet);
   }
 
