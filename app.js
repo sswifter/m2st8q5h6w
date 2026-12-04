@@ -277,7 +277,10 @@
       document.addEventListener("pointermove", onMouseMove);
     }
 
-    noBtn.addEventListener("click", () => showPopup(0));
+    noBtn.addEventListener("click", () => {
+      $("#intro").classList.add("asking");   // the popup asks now, so hide the buttons behind it
+      showPopup(0);
+    });
     deliver();
 
     yesBtn.addEventListener("click", openEnvelope);

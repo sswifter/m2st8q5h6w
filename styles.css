@@ -470,6 +470,9 @@ h2 { font-size: 24px; }
 .intro .question, .intro .choice-row { transition: opacity 0.4s ease; }
 .intro.delivering .question,
 .intro.delivering .choice-row { opacity: 0; pointer-events: none; }
+/* She said No: the popup has its own Yes/No, so the ones behind it go away */
+.intro.asking .question,
+.intro.asking .choice-row { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s; }
 .intro.skip .env-wrap, .intro.skip .courier { animation: none !important; transition: none !important; }
 
 /* Envelope fades away as the full letter takes over */
