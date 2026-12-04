@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- fonts: content.js says which set (fontSet), fonts.js loads it -->
   <!-- ?v= makes phones fetch fresh copies: raise the number on all four files with every update -->
-  <script src="content.js?v=2"></script>
-  <script src="fonts.js?v=2"></script>
+  <script src="content.js?v=3"></script>
+  <script src="fonts.js?v=3"></script>
   <script>
     // go straight to the night sky when it's set to "always" (no flash of daytime blue)
     if (window.CONTENT?.features?.nightMode === "always" && !/[?&]night=0/.test(location.search)) {
       document.documentElement.classList.add("night");
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="sky-decor" aria-hidden="true">
@@ -215,7 +215,7 @@
 
   <div id="modalRoot"></div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
   <!-- confetti loads last so the delivery animation can start right away -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
 </body>

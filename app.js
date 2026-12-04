@@ -529,7 +529,7 @@
     // screen even when the letter is taller than the phone and has to scroll
     const btn = document.createElement("button");
     btn.className = "btn letter-next";
-    btn.textContent = "Click for more surprises ->";
+    btn.textContent = "Click for more surprises";
     btn.addEventListener("click", () => {
       $("#tabbar").appendChild($("#musicBtn"));   // the mute note moves to its spot between the tabs
       sheet.remove();
