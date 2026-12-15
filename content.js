@@ -15,7 +15,7 @@ window.CONTENT = {
 
   // TODO: the day (and roughly the time) you ask her. Format: YYYY-MM-DDTHH:MM
   // The "together for" counter counts up from this moment.
-  dateAsked: "2026-12-05T18:00",
+  dateAsked: "2026-12-05T19:52",
 
   // Fionna's birthday for the birthday countdown on the Our Story card, as "MM-DD" (e.g. "03-14").
   herBirthday: "07-17",  // July 17

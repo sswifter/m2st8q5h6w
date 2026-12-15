@@ -1139,11 +1139,12 @@
 
     // The stats the card can show (picked and ordered by storyStats in content.js)
     const STATS = {
+      // time since the moment you asked (dateAsked), like a stopwatch: days, hours, min, sec
       together: asked && ((t) => {
-        const s = Math.max(0, Math.floor((t - askedAt) / 1000)) % 86400;
+        const s = Math.max(0, Math.floor((t - askedAt) / 1000));
         return {
           label: "Officially together 💕",
-          nums: [togetherDays(t), Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60],
+          nums: [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60],
           words: ["day", "hour", "min", "sec"],
         };
       }),
