@@ -158,6 +158,7 @@ window.CONTENT = {
     { date: "2026-12-08", title: "Common Coffee Date", text: "someone got a little too tipsy later...",
       photos: [
         { src: "images/story/dcfh-12_08_26.jpg", caption: "" },
+        { src: "images/story/dcfh-12_08_26_p2.jpg", caption: "a better picture"}
       ]},
     { date: "2026-12-10", title: "Hanshin Pocha", text: "yummy spicy chicken feet ",
       photos: [
