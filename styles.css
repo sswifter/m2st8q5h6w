@@ -1186,6 +1186,31 @@ html.night .tl-stars .st.lit { filter: drop-shadow(0 0 6px rgba(255, 215, 106, 1
 }
 .pol-arrow:disabled { opacity: 0.3; }
 
+/* Several photos on one day: a fanned stack behind the polaroid, dots, tap/swipe to flip */
+.pol-wrap { position: relative; margin: 0 auto 16px; width: 88%; }
+.pol-wrap .polaroid { width: 100%; margin: 0; }
+.pol-under {
+  position: absolute;
+  inset: 6px 4px 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(74, 159, 216, 0.22);
+  transform: rotate(var(--tilt, 4deg));
+}
+.pol-photo.tappable { cursor: pointer; }
+.pol-photo.flip-next { animation: photoNext 0.28s ease; }
+.pol-photo.flip-prev { animation: photoPrev 0.28s ease; }
+@keyframes photoNext { from { transform: translateX(24px) rotate(2deg); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@keyframes photoPrev { from { transform: translateX(-24px) rotate(-2deg); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.pol-caption.fade { animation: capFade 0.35s ease; }
+@keyframes capFade { from { opacity: 0; } to { opacity: 1; } }
+.pol-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.pol-dots i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue-soft); opacity: 0.45;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.pol-dots i.on { opacity: 1; background: var(--pink-deep); transform: scale(1.25); }
+
 .modal-box { max-height: 88vh; overflow-y: auto; }
 .modal-box .modal-sub { margin: -4px 0 10px; font-size: 14px; color: var(--pink-deep); font-weight: 600; }
 .modal-photo {

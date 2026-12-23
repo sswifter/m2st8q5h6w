@@ -841,7 +841,16 @@
     const PX_PER_DAY = 0.75, TOP = 34, LINE_X = 64, CARD_X = 92, GAP = 10, DAY = 86400000;
     const fmt = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
     const events = C.timeline
-      .map((e) => ({ ...e, d: new Date(e.date + "T12:00") }))
+      .map((e) => ({
+        ...e,
+        d: new Date(e.date + "T12:00"),
+        // one photo (photo: "...") or several (photos: ["...", "..."])
+        // each photo is "path.jpg" or { src: "path.jpg", caption: "..." }
+        pics: (Array.isArray(e.photos) ? e.photos : [])
+          .concat(e.photo ? [e.photo] : [])
+          .map((p) => (typeof p === "string" ? { src: p, caption: "" } : { src: p?.src, caption: p?.caption || "" }))
+          .filter((p) => p.src),
+      }))
       .filter((e) => !isNaN(e.d))
       .sort((a, b) => a.d - b.d);
 
@@ -878,7 +887,8 @@
         const card = document.createElement("button");
         card.className = "tl-event";
         card.innerHTML = `<span class="date"></span><span class="title"></span>`;
-        card.querySelector(".date").textContent = fmt(e.d) + (e.photo ? "  📷" : "");
+        card.querySelector(".date").textContent =
+          fmt(e.d) + (e.pics.length > 1 ? `  📷 ${e.pics.length}` : e.pics.length ? "  📷" : "");
         card.querySelector(".title").textContent = fill(e.title);
         dot.addEventListener("click", () => openStory(i));
         card.addEventListener("click", () => openStory(i));
@@ -1026,32 +1036,74 @@
     // Polaroid-style popup; swipe or use the arrows to flip through moments
     function openStory(i) {
       const root = $("#modalRoot");
-      const show = (idx, dir) => {
+      const show = (idx, dir, atEnd) => {
         const e = events[idx];
+        const pics = e.pics;
+        let pi = atEnd ? Math.max(0, pics.length - 1) : 0;
         root.innerHTML = "";
         const modal = document.createElement("div");
         modal.className = "modal";
         const box = document.createElement("div");
         box.className = "story-pop" + (dir ? ` slide-${dir}` : "");
         const pol = document.createElement("div");
-        pol.className = "polaroid" + (e.photo ? "" : " note");
-        pol.style.setProperty("--tilt", idx % 2 ? "2deg" : "-2deg");
+        pol.className = "polaroid" + (pics.length ? "" : " note");
+        const tilt = idx % 2 ? 2 : -2;
+        pol.style.setProperty("--tilt", tilt + "deg");
         pol.innerHTML = `<div class="tape"></div>`;
-        if (e.photo) {
-          const img = new Image();
+        // Several photos: a fanned stack of polaroids peeks out behind this one
+        const wrap = document.createElement("div");
+        wrap.className = "pol-wrap";
+        for (let k = Math.min(pics.length - 1, 2); k >= 1; k--) {
+          const under = document.createElement("div");
+          under.className = "pol-under";
+          under.style.setProperty("--tilt", tilt + (k === 1 ? -5 : 6) * Math.sign(tilt) + "deg");
+          wrap.appendChild(under);
+        }
+        let img = null, dotsEl = null, capEl = null;
+        const setPhoto = (n, dirCls) => {
+          pi = n;
+          img.src = pics[pi].src;
+          if (capEl) {
+            // a photo's own caption replaces the day's title on the polaroid
+            const t = fill(pics[pi].caption || e.title);
+            if (dirCls && capEl.textContent !== t) { capEl.classList.remove("fade"); void capEl.offsetWidth; capEl.classList.add("fade"); }
+            capEl.textContent = t;
+          }
+          if (dirCls) {
+            img.classList.remove("flip-next", "flip-prev");
+            void img.offsetWidth;
+            img.classList.add(dirCls);
+          }
+          if (dotsEl) [...dotsEl.children].forEach((d, k) => d.classList.toggle("on", k === pi));
+        };
+        if (pics.length) {
+          img = new Image();
           img.className = "pol-photo";
           img.alt = "";
-          img.onerror = () => { img.remove(); pol.classList.add("note"); };
-          img.src = e.photo;
+          img.onerror = () => {
+            if (pics.length === 1) { img.remove(); pol.classList.add("note"); }
+          };
           pol.appendChild(img);
+          if (pics.length > 1) {
+            img.classList.add("tappable");
+            img.addEventListener("click", () => setPhoto((pi + 1) % pics.length, "flip-next"));
+            dotsEl = document.createElement("div");
+            dotsEl.className = "pol-dots";
+            dotsEl.setAttribute("aria-label", `${pics.length} photos`);
+            pics.forEach(() => dotsEl.appendChild(document.createElement("i")));
+          }
+          setPhoto(pi);
         }
         const cap = document.createElement("div");
         cap.className = "pol-caption";
-        cap.textContent = fill(e.title);
+        cap.textContent = fill((pics[pi] && pics[pi].caption) || e.title);
+        capEl = cap;
         const date = document.createElement("div");
         date.className = "pol-date";
         date.textContent = fmt(e.d);
         pol.append(cap, date);
+        if (dotsEl) pol.appendChild(dotsEl);
+        wrap.appendChild(pol);
         const text = document.createElement("p");
         text.className = "pol-text";
         text.textContent = fill(e.text);
@@ -1075,9 +1127,19 @@
         close.className = "btn";
         close.textContent = "Close";
 
+        // Arrows jump between days
         const go = (d) => {
           const n = idx + d;
-          if (n >= 0 && n < events.length) show(n, d > 0 ? "next" : "prev");
+          if (n >= 0 && n < events.length) show(n, d > 0 ? "next" : "prev", d < 0 && fromSwipe);
+        };
+        let fromSwipe = false;
+        // Swipes flip through this day's photos first, then move to the next/previous day
+        const swipe = (d) => {
+          const n = pi + d;
+          if (n >= 0 && n < pics.length) return setPhoto(n, d > 0 ? "flip-next" : "flip-prev");
+          fromSwipe = true;
+          go(d);
+          fromSwipe = false;
         };
         prev.addEventListener("click", () => go(-1));
         next.addEventListener("click", () => go(1));
@@ -1089,10 +1151,10 @@
           if (startX === null) return;
           const dx = ev.clientX - startX;
           startX = null;
-          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+          if (Math.abs(dx) > 50) swipe(dx < 0 ? 1 : -1);
         });
 
-        box.append(pol, text, nav, close);
+        box.append(wrap, text, nav, close);
         modal.appendChild(box);
         root.appendChild(modal);
       };

@@ -130,6 +130,15 @@ window.CONTENT = {
   // the line. Add as many events as you like, in any order (they get sorted).
   //   date:  "YYYY-MM-DD"
   //   photo: optional, e.g. "images/story/first-encounter.jpg" (leave it out for no photo)
+  //   photos: several for one day, e.g. ["images/story/a.jpg", "images/story/b.jpg"]
+  //           (she taps or swipes through them; use this instead of photo)
+  //           To give a photo its own caption, write it as { src: "...", caption: "..." }.
+  //           The caption replaces the title on that photo's polaroid; photos without one
+  //           show the title. The title still labels the day on the timeline.
+  //             photos: [
+  //               { src: "images/story/a.jpg", caption: "you, mid-laugh" },
+  //               "images/story/b.jpg",   // no caption is fine too
+  //             ]
   // TODO: replace the middle two examples with your real moments.
   timeline: [
     { date: "2019-07-15", title: "Our first encounter", text: "Who knew this would turn into something bigger", photo: "images/story/dcfh-07_15_19.jpg" },
@@ -137,7 +146,27 @@ window.CONTENT = {
     { date: "2019-11-25", title: "Pudding~", text: "Pudding joins the family.", photo: "images/story/dcfh-11_25_19.jpg" },
     { date: "2026-09-08", title: "Second photo", text: "Don't worry I used the picture you preferred", photo: "images/story/dcfh-09_08_26.jpg" },
     { date: "2026-11-15", title: "A little bit of a delay...", text: "This should've been the start but stupid FAA grounding all flights :(" },
-    { date: "2026-12-05", title: "The start of something new?", text: "I look forward to our future together :)" },
+    { date: "2026-12-05", title: "The start of something new?", text: "I look forward to our future together :)", 
+      photos: [
+        {src: "images/story/dcfh-12_05_26_confession.jpg", caption: ""},
+        {src: "images/story/dcfh-12_05_26.jpg", caption: "highlight of the aquarium"},
+      ]},
+    { date: "2026-12-07", title: "Hotpot at home~", text: "definitely didn't have a lot of leftovers",
+      photos: [
+        { src: "images/story/dcfh-12_07_26.jpg", caption: "" },
+      ]},
+    { date: "2026-12-08", title: "Common Coffee Date", text: "someone got a little too tipsy later...",
+      photos: [
+        { src: "images/story/dcfh-12_08_26.jpg", caption: "" },
+      ]},
+    { date: "2026-12-10", title: "Hanshin Pocha", text: "yummy spicy chicken feet ",
+      photos: [
+        { src: "images/story/dcfh-12_10_26.jpg", caption: "" },
+      ]},
+    { date: "2026-12-19", title: "My Birthday", text: "cute gifts from my cute girlfriend :)",
+      photos: [
+        { src: "images/story/dcfh-12_19_26.jpg", caption: "" },
+      ]},
   ],
 
   // Little guys sitting on the Our Story line during the long gap. Tap one for its message.
